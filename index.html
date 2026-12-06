@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>Space Outpost — Mission Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Space Outpost home"><span class="brand-mark">✳</span><span>ORBITAL<span class="brand-light"> / SYSTEMS</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span> OUTPOST 086 <span class="meta-divider">/</span> MISSION CONTROL</div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" title="Toggle sound">♪ <span id="soundLabel">SOUND ON</span></button>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> EMERGENCY PROTOCOL 086 <span class="eyebrow-line"></span></div>
+          <h1>Keep the lights<br><span>on out there.</span></h1>
+          <p class="intro-text">A systems failure has left your outpost on the edge. Balance oxygen, power, and repairs to bring the station back online.</p>
+          <div class="mission-facts"><span>2 MISSIONS</span><i></i><span>STRATEGY / SURVIVAL</span><i></i><span>CANVAS SIMULATION</span></div>
+        </div>
+        <div class="orbit-art" aria-hidden="true">
+          <div class="orbit-ring orbit-ring-a"></div><div class="orbit-ring orbit-ring-b"></div>
+          <div class="planet"><div class="planet-shade"></div><span class="planet-crater c1"></span><span class="planet-crater c2"></span><span class="planet-crater c3"></span></div>
+          <span class="orbit-dot"></span><span class="star s1">✦</span><span class="star s2">·</span><span class="star s3">✧</span>
+          <div class="art-label"><span class="live-dot"></span> SECTOR 08 <b>●</b><br><small>ALL SYSTEMS UNSTABLE</small></div>
+        </div>
+      </section>
+
+      <section class="game-layout" aria-label="Outpost management game">
+        <div class="game-column">
+          <div class="mission-bar">
+            <div class="mission-title"><span class="mission-icon">⌁</span><div><div class="eyebrow-small">CURRENT OPERATION</div><strong id="levelName">01 <span>/</span> FIRST LIGHT</strong></div></div>
+            <div class="mission-status"><span class="status-pip"></span><span id="statusText">SYSTEMS CRITICAL</span></div>
+          </div>
+
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="gameCanvas" width="900" height="480" aria-label="Space Outpost game area"></canvas>
+            <div class="canvas-hud hud-top"><span><i class="hud-cross">⌖</i> <span id="sectorLabel">SECTOR 01</span></span><span class="canvas-coords">X <b id="coordX">04</b> <span>·</span> Y <b id="coordY">07</b></span></div>
+            <div class="canvas-hud hud-bottom"><span><span class="keycap">WASD</span> MOVE</span><span><span class="keycap">SPACE</span> INTERACT</span><span class="scan-label"><span class="scan-dot"></span> LIVE FEED</span></div>
+            <div class="center-message" id="centerMessage" hidden></div>
+          </div>
+          <div class="canvas-caption"><span><b>OUTPOST 086</b> <span class="caption-sep">/</span> EXTERIOR SERVICE DECK</span><span class="mono">CAM 01 <i>●</i></span></div>
+
+          <div class="resource-panel">
+            <div class="section-head"><div><span class="eyebrow-small">STATION VITALS</span><h2>Keep it breathing.</h2></div><span class="readout-note"><span class="live-dot"></span> REAL-TIME READOUT</span></div>
+            <div class="resource-grid">
+              <article class="resource-card oxygen-card"><div class="resource-top"><span class="resource-icon">◉</span><span class="resource-label">OXYGEN</span><span class="resource-value" id="oxygenValue">68<span>%</span></span></div><div class="meter"><div id="oxygenMeter" class="meter-fill oxygen-fill" style="width:68%"></div></div><div class="resource-foot"><span>ATMOSPHERE</span><span id="oxygenState">LEAK DETECTED</span></div></article>
+              <article class="resource-card energy-card"><div class="resource-top"><span class="resource-icon">ϟ</span><span class="resource-label">ENERGY</span><span class="resource-value" id="energyValue">42<span>%</span></span></div><div class="meter"><div id="energyMeter" class="meter-fill energy-fill" style="width:42%"></div></div><div class="resource-foot"><span>REACTOR CORE</span><span id="energyState">LOW OUTPUT</span></div></article>
+              <article class="resource-card hull-card"><div class="resource-top"><span class="resource-icon">⬡</span><span class="resource-label">HULL</span><span class="resource-value" id="hullValue">57<span>%</span></span></div><div class="meter"><div id="hullMeter" class="meter-fill hull-fill" style="width:57%"></div></div><div class="resource-foot"><span>STRUCTURAL INTEGRITY</span><span id="hullState">DAMAGE 03</span></div></article>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-column">
+          <div class="side-card mission-card">
+            <div class="side-card-head"><span class="eyebrow-small">MISSION BRIEF</span><span class="brief-mark">✳</span></div>
+            <div class="level-indicator"><span id="levelBig">01</span><div><span id="levelTag">TRAINING SIMULATION</span><h3 id="briefTitle">First light</h3></div></div>
+            <p id="briefText">The basics, crew member. Stabilize the outpost one system at a time. Take a breath — there's no rush.</p>
+            <div class="objective-title">OBJECTIVES <span id="objectivesCount">0 / 3</span></div>
+            <div class="objective-list" id="objectiveList"></div>
+            <div class="mission-footer"><span class="mono">DIFFICULTY</span><span id="difficulty" class="difficulty easy">● ○ ○</span><span class="mono" id="missionType">NO TIME LIMIT</span></div>
+          </div>
+          <div class="side-card controls-card">
+            <div class="side-card-head"><span class="eyebrow-small">FIELD MANUAL</span><span class="manual-index">01—03</span></div>
+            <div class="control-row"><span class="key-group"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span><span>Move around the deck</span></div>
+            <div class="control-row"><kbd class="wide-key">SPACE</kbd><span>Use nearby console</span></div>
+            <div class="control-row"><kbd class="wide-key">E</kbd><span>Quick interact</span></div>
+            <p class="pro-tip"><span>✦</span><span><b>TIP</b> Walk up to a glowing console, then press SPACE to restore its system.</span></p>
+          </div>
+          <div class="side-actions"><button class="restart-button" id="restartButton"><span>↻</span> RESTART MISSION</button><button class="advance-button" id="advanceButton" hidden>CONTINUE TO LEVEL 02 <span>→</span></button></div>
+        </aside>
+      </section>
+
+      <section class="action-strip"><div><span class="strip-mark">⌁</span><div><b>ONE OUTPOST. THREE SYSTEMS.</b><span>Every decision changes the station's odds.</span></div></div><span class="strip-code">FLIGHT LOG <b>086—A</b></span></section>
+    </main>
+    <footer><span>ORBITAL SYSTEMS <span class="footer-dim">© 2086</span></span><span class="footer-center">BUILT FOR THE LONG WAY HOME</span><span>DEEP SPACE <span class="footer-dim">·</span> SECTOR 08</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
