@@ -218,6 +218,6 @@
   });
   ui.restartButton.addEventListener('click',()=>startMission(level));
   ui.advanceButton.addEventListener('click',()=>startMission(2));
-  ui.soundToggle.addEventListener('click',()=>{soundOn=!soundOn;ui.soundLabel.textContent=`SOUND ${soundOn?'ON':'OFF'}`;ui.soundToggle.style.color=soundOn?'':'#ffbd69';if(soundOn)beep(520,.07)});
+  ui.soundToggle.addEventListener('click',()=>{soundOn=!soundOn;ui.soundToggle.setAttribute('aria-pressed',String(soundOn));ui.soundLabel.textContent=`SOUND ${soundOn?'ON':'OFF'}`;ui.soundToggle.style.color=soundOn?'':'#ffbd69';if(soundOn)beep(520,.07)});
   startMission(1);
 })();
