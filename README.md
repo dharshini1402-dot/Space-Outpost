@@ -38,6 +38,7 @@ The objective counter shows your repair progress. A **Mission Complete** message
 | **Click near the astronaut** | Interact with a nearby console |
 | **Restart Mission** | Restart the current level |
 | **Sound** | Turn sound effects on or off |
+| **P** or **Escape** | Pause or resume the current mission |
 
 ## Station systems
 
