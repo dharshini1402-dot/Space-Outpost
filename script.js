@@ -17,6 +17,7 @@
 
   function startMission(nextLevel=1) {
     level = nextLevel;
+    keys = {};
     const cfg = configs[level];
     resources = [...cfg.initial]; fixed = [false,false,false]; timeLeft = cfg.timer; status = 'playing'; score = 0; elapsed = 0;
     player = {x:128,y:302,r:10,speed:level===1?174:190,invuln:0};
