@@ -49,7 +49,7 @@
   }
 
   function updateUI() {
-    resources.forEach((v,i) => { const n=['oxygen','energy','hull'][i]; ui[n+'Value'].innerHTML = `${Math.round(v)}<span>%</span>`; ui[n+'Meter'].style.width = `${Math.max(0,v)}%`; });
+    resources.forEach((v,i) => { const n=['oxygen','energy','hull'][i]; ui[n+'Value'].innerHTML = `${Math.round(v)}<span>%</span>`; ui[n+'Meter'].style.width = `${Math.max(0,v)}%`; ui[n+'Meter'].parentElement.setAttribute('aria-valuenow',String(Math.round(v))); });
     ui.oxygenState.textContent = fixed[0]?'STABLE':'LEAK DETECTED';
     ui.energyState.textContent = fixed[1]?'OUTPUT NOMINAL':'LOW OUTPUT';
     ui.hullState.textContent = fixed[2]?'SEALED':'DAMAGE 03';
