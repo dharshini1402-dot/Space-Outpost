@@ -200,7 +200,7 @@
 
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase(); if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();
-    keys[key]=true;if(key===' '||key==='e')interact();
+    keys[key]=true;if(!e.repeat&&(key===' '||key==='e'))interact();
   });
   window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
   window.addEventListener('blur',()=>{keys={}});
