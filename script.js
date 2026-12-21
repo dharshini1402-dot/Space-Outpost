@@ -11,7 +11,7 @@
     2: { name:'LAST SIGNAL', tag:'RED ALERT', title:'Last signal', text:'A debris field is closing in. Stabilize each system before the clock runs out, and keep moving when the warning lights flash.', objectives:['Purge the oxygen leak','Restart the reactor','Reinforce the hull'], initial:[54,38,49], drain:[0.11,0.085,0.1], timer:90, obstacleCount:3 }
   };
 
-  let level = 1, resources, fixed, player, consoles, hazards, timeLeft, status, score, keys = {}, lastTime = 0, elapsed = 0, animationId = 0, soundOn = true, audioCtx = null;
+  let level = 1, resources, fixed, player, consoles, hazards, timeLeft, status, score, keys = {}, lastTime = 0, elapsed = 0, animationId = 0, soundOn = (()=>{try{return localStorage.getItem('spaceOutpostSound')!=='off'}catch(_){return true}})(), audioCtx = null;
   const tile = 30;
   const colors = { cyan:'#63e0cb', amber:'#ffbd69', red:'#ff746e', blue:'#aab8fa' };
 
@@ -218,6 +218,7 @@
   });
   ui.restartButton.addEventListener('click',()=>startMission(level));
   ui.advanceButton.addEventListener('click',()=>startMission(2));
-  ui.soundToggle.addEventListener('click',()=>{soundOn=!soundOn;ui.soundToggle.setAttribute('aria-pressed',String(soundOn));ui.soundLabel.textContent=`SOUND ${soundOn?'ON':'OFF'}`;ui.soundToggle.style.color=soundOn?'':'#ffbd69';if(soundOn)beep(520,.07)});
+  ui.soundToggle.addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('spaceOutpostSound',soundOn?'on':'off')}catch(_){}ui.soundToggle.setAttribute('aria-pressed',String(soundOn));ui.soundLabel.textContent=`SOUND ${soundOn?'ON':'OFF'}`;ui.soundToggle.style.color=soundOn?'':'#ffbd69';if(soundOn)beep(520,.07)});
+  ui.soundToggle.setAttribute('aria-pressed',String(soundOn));ui.soundLabel.textContent=`SOUND ${soundOn?'ON':'OFF'}`;
   startMission(1);
 })();
