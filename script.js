@@ -206,7 +206,7 @@
 
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase(); if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();
-    if((key==='p'||key==='escape')&&!e.repeat&&status!=='won'&&status!=='lost') { e.preventDefault();keys={};status=status==='paused'?'playing':'paused';ui.statusText.textContent=status==='paused'?'MISSION PAUSED':(level===1?'SYSTEMS CRITICAL':'RED ALERT');ui.statusText.style.color=status==='paused'?colors.amber:(level===1?'#ffa77a':colors.red); }
+    if((key==='p'||key==='escape')&&!e.repeat&&status!=='won'&&status!=='lost') { e.preventDefault();keys={};status=status==='paused'?'playing':'paused';ui.statusText.textContent=status==='paused'?'MISSION PAUSED':(level===1?'SYSTEMS CRITICAL':'RED ALERT');ui.statusText.style.color=status==='paused'?colors.amber:(level===1?'#ffa77a':colors.red);ui.centerMessage.hidden=status!=='paused';ui.centerMessage.innerHTML=status==='paused'?'<span>MISSION PAUSED</span><small>PRESS P OR ESCAPE TO RESUME</small>':''; }
     keys[key]=true;if(!e.repeat&&(key===' '||key==='e'))interact();
   });
   window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
