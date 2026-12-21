@@ -132,6 +132,11 @@
     ctx.clearRect(0,0,W,H);
     const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1727');bg.addColorStop(.55,'#102034');bg.addColorStop(1,'#0a1522');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
     drawStars(); drawStation(); drawFloor(); drawConsoles(t); drawHazards(t); drawPlayer(t); drawTimer();
+    if(status==='paused') {
+      ctx.fillStyle='#07111ddd';ctx.fillRect(0,0,W,H);
+      ctx.textAlign='center';ctx.fillStyle='#63e0cb';ctx.font='600 24px "Space Grotesk", sans-serif';ctx.fillText('MISSION PAUSED',W/2,H/2-4);
+      ctx.fillStyle='#c1d3dc';ctx.font='11px "DM Mono", monospace';ctx.fillText('PRESS P TO RESUME',W/2,H/2+22);
+    }
   }
   function drawStars(){
     for(let i=0;i<62;i++){const x=(i*137+31)%W,y=(i*79+17)%H;ctx.fillStyle=i%4===0?'#9ab7c488':'#acc1d72d';ctx.fillRect(x,y,i%4===0?2:1,i%4===0?2:1)}
@@ -200,6 +205,7 @@
 
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase(); if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();
+    if(key==='p'&&!e.repeat&&status!=='won'&&status!=='lost') { status=status==='paused'?'playing':'paused';ui.statusText.textContent=status==='paused'?'MISSION PAUSED':(level===1?'SYSTEMS CRITICAL':'RED ALERT'); }
     keys[key]=true;if(!e.repeat&&(key===' '||key==='e'))interact();
   });
   window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
