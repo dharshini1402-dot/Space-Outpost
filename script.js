@@ -204,6 +204,7 @@
   });
   window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
   window.addEventListener('blur',()=>{keys={}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)keys={}});
   canvas.addEventListener('pointerdown',e=>{
     const rect=canvas.getBoundingClientRect(),x=(e.clientX-rect.left)*W/rect.width,y=(e.clientY-rect.top)*H/rect.height;
     if(status==='playing'&&Math.hypot(player.x-x,player.y-y)<68)interact();
