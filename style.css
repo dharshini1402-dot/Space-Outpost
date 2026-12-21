@@ -4,3 +4,4 @@
 @media(max-width:450px){.top-meta{display:none}.topbar{justify-content:space-between}.intro-row{min-height:230px}.intro-copy h1{font-size:36px}.mission-facts{flex-wrap:wrap;max-width:280px}.canvas-hud{font-size:6px}.canvas-coords{display:none}.resource-grid{gap:5px}.resource-card{padding:9px 7px}.resource-label{font-size:7px}.resource-value{font-size:14px}.resource-foot{font-size:5px}.side-column{grid-template-columns:1fr}.mission-card{grid-row:auto}.controls-card{grid-row:auto}.side-actions{grid-column:auto}.action-strip{height:auto;min-height:58px;padding:10px}.strip-code{font-size:7px}.action-strip>div div span{font-size:8px}footer{font-size:6px}}
 /* Keep touch gestures on the game canvas from scrolling the page while playing. */
 #gameCanvas { touch-action: none; }
+#gameCanvas:focus-visible { outline: 2px solid #63e0cb; outline-offset: 3px; }
