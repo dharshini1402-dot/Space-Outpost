@@ -206,7 +206,7 @@
 
   window.addEventListener('keydown',e=>{
     const key=e.key.toLowerCase(); if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();
-    if(key==='p'&&!e.repeat&&status!=='won'&&status!=='lost') { status=status==='paused'?'playing':'paused';ui.statusText.textContent=status==='paused'?'MISSION PAUSED':(level===1?'SYSTEMS CRITICAL':'RED ALERT'); }
+    if((key==='p'||key==='escape')&&!e.repeat&&status!=='won'&&status!=='lost') { status=status==='paused'?'playing':'paused';ui.statusText.textContent=status==='paused'?'MISSION PAUSED':(level===1?'SYSTEMS CRITICAL':'RED ALERT'); }
     keys[key]=true;if(!e.repeat&&(key===' '||key==='e'))interact();
   });
   window.addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
